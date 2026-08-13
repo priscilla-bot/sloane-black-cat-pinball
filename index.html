@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A small original forest pinball prototype." />
+    <title>Black Cat Pinball Adventure — Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header>
+        <p class="eyebrow">Black Cat Pinball Adventure</p>
+        <h1>Black Cat Pinball Adventure</h1>
+        <p class="lede">Guide Sloane from the village to the Waterfall Shrine and restore its river.</p>
+      </header>
+
+      <section class="controls" aria-label="Keyboard controls">
+          <span><kbd>←</kbd><kbd>→</kbd> Walk / flippers</span>
+          <span><kbd>Return/Enter</kbd> Enter Forest Quest</span>
+          <span id="space-control"><kbd>Space</kbd> Begin / launch / replay</span>
+          <span><kbd>↑</kbd> Mystic Boost</span>
+          <span><kbd>Shift</kbd> Nudge at table</span>
+      </section>
+      <button id="music-toggle" class="music-toggle" type="button" aria-label="Forest music" aria-pressed="false" disabled>Music: starting…</button>
+      <p class="music-credit">Music generated with AIVA</p>
+      <audio id="background-music" preload="metadata" loop aria-hidden="true">
+        <source src="assets/audio/sloanes-moonlit-path.mp3" type="audio/mpeg" />
+      </audio>
+      <audio id="active-music" preload="metadata" loop aria-hidden="true">
+        <source src="assets/audio/sloanes-forest-quest-active.mp3" type="audio/mpeg" />
+      </audio>
+
+      <section class="table-card" aria-label="Forest Quest">
+        <section class="quest-hud" aria-label="Current quest" aria-live="polite">
+          <span class="quest-kicker">QUEST</span>
+          <strong id="quest-objective">Reach the Waterfall Shrine</strong>
+          <span id="quest-phase">Village</span>
+          <span id="quest-boost">Mystic Boost 0/3</span>
+          <span id="quest-score">Score 0</span>
+        </section>
+        <div class="table-stage">
+          <canvas id="game" width="800" height="1000" tabindex="0" aria-label="Black Cat Pinball Adventure. Guide Sloane from the Village to the Waterfall Shrine, then enter the Forest Quest. Click to focus. Left and Right Arrow control matching flippers, Up Arrow uses Mystic Boost while eligible, Space launches, Shift nudges, and Return or Enter continues Gloamfin."></canvas>
+          <aside class="sloane-sidecar" aria-label="Sloane companion presentation">
+            <span class="sloane-sprite" role="img" aria-label="Sloane, the Black Cat protagonist"></span>
+            <strong>SLOANE</strong>
+            <p class="sloane-bio">A curious village cat with a brave heart. Sloane will not leave the river—or a friend—in trouble.</p>
+          </aside>
+        </div>
+        <div class="status-row" aria-live="polite">
+          <span id="ball-status">Ball waiting</span>
+          <span id="journey-status">Village</span>
+          <span id="flipper-status">Flippers: L idle · R idle</span>
+          <span id="objective-status">Crystal 0/1</span>
+          <span id="boss-status">Gloamfin dormant</span>
+          <span id="current-status">Current dormant</span>
+          <span id="lucky-status">Lucky Bounce locked</span>
+          <span id="mystic-status">Mystic Boost 0/3</span>
+          <span id="score">Score 0</span>
+          <span id="message">Press Space to launch</span>
+        </div>
+        <button id="restart" type="button">Restart journey</button>
+      </section>
+      <p class="focus-note">Click the scene before playing so its keys do not scroll the page.</p>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
