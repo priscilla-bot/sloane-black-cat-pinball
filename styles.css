@@ -63,7 +63,7 @@ h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.5rem); }
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: #08101c;
+  background: rgba(8, 16, 28, .34);
   color: #fff2a6;
   cursor: not-allowed;
   font: 900 clamp(2.5rem, 11vw, 11rem) / .92 ui-monospace, monospace;
@@ -71,7 +71,15 @@ h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.5rem); }
   text-align: center;
   text-shadow: .08em .08em 0 #54204f;
 }
-.access-lock p { margin: 0; max-width: 11ch; }
+.access-lock p {
+  margin: 0;
+  max-width: 11ch;
+  animation: access-lock-flash 900ms steps(2, end) infinite;
+}
+@keyframes access-lock-flash {
+  0%, 44% { opacity: 1; text-shadow: .08em .08em 0 #54204f, 0 0 .45em #fff2a6; }
+  45%, 100% { opacity: .38; text-shadow: .08em .08em 0 #54204f; }
+}
 
 kbd {
   display: inline-block;
