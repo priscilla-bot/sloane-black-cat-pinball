@@ -7,7 +7,6 @@
   const musicToggle = document.querySelector('#music-toggle');
   const backgroundMusic = document.querySelector('#background-music');
   const activeMusic = document.querySelector('#active-music');
-  const accessLock = document.querySelector('#access-lock');
   const spaceControlNode = document.querySelector('#space-control');
   const questObjectiveNode = document.querySelector('#quest-objective');
   const questPhaseNode = document.querySelector('#quest-phase');
@@ -1453,15 +1452,6 @@
   // O-26: attempt before play; any first page gesture retries only if the player
   // has not deliberately muted. This does not consume or change game controls.
   music.attemptAutoplay();
-  // The full-screen lock intentionally prevents all gameplay input.
-  if (accessLock) {
-    const blockGameInput = (event) => {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    };
-    window.addEventListener('keydown', blockGameInput, { capture: true, passive: false });
-    window.addEventListener('keyup', blockGameInput, { capture: true, passive: false });
-  }
   window.addEventListener('pointerdown', (event) => {
     music.arm();
     if (event.target === canvas) canvas.focus();
